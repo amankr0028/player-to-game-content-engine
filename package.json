@@ -10,6 +10,13 @@
     "dev": "concurrently -k -n api,web -c green,blue \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "node --env-file-if-exists=.env --import tsx --watch server/index.ts",
     "dev:web": "vite --host 127.0.0.1",
+    "onboarding:dev": "concurrently -k -n api,web -c green,blue \"npm:onboarding:dev:api\" \"npm:onboarding:dev:web\"",
+    "onboarding:dev:api": "node --env-file-if-exists=.env --import tsx --watch projects/codebase-onboarding-copilot/server/index.ts",
+    "onboarding:dev:web": "vite --config projects/codebase-onboarding-copilot/vite.config.ts",
+    "onboarding:test": "vitest run --config projects/codebase-onboarding-copilot/vite.config.ts",
+    "onboarding:eval": "node --env-file-if-exists=.env --import tsx projects/codebase-onboarding-copilot/server/evaluate-cli.ts",
+    "onboarding:typecheck": "tsc --noEmit -p projects/codebase-onboarding-copilot/tsconfig.client.json && tsc --noEmit -p projects/codebase-onboarding-copilot/tsconfig.server.json",
+    "onboarding:build": "npm run onboarding:typecheck && vite build --config projects/codebase-onboarding-copilot/vite.config.ts",
     "start": "node --env-file-if-exists=.env --import tsx server/index.ts",
     "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
     "test": "vitest run"
