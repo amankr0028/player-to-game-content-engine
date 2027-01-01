@@ -39,7 +39,7 @@ Usage token counts are reported from provider responses. Cost is calculated only
 
 The local fallback is not a controlled LLM baseline. Only provider-backed pairs compare personalized and generic strategies under the same model and token budget. The blind preference metric describes only saved votes in this browser; it is not a population study. No identifiable telemetry or persistent server-side evaluation is collected.
 
-## Project layout
+## Project layout.
 
 - `src/types.ts` — runtime profile and concept schemas
 - `src/library.ts` — curated retrieval corpus
